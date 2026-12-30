@@ -1,4 +1,4 @@
-/* たとう紙に小物を並べて数える見た目。紅=足りない・ここを見る / 萌黄=そろった。色の意味は全ページで同じ */
+/* 納戸色の布に、出した物を並べて数える見た目。点線=足りない / 塗り=ある。紅=足りない数 / 萌黄=そろった。色の意味は全ページで同じ */
 :root { --bg: #f4f1f4; --paper: #fff; --ink: #2d1a26; --sub: #655460; --line: #ddd3da; --edge: #8d7987;
   --beni: #a01f4b; --beni-l: #fae9ef; --moe: #4c6b1f; --moe-l: #edf3e2;
   --go: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif; --head: "Kaisei Opti", "Yu Mincho", serif; }
@@ -50,27 +50,11 @@ legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
 .grp h3 { font-size: 1.0625rem; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
 .grp ul { list-style: none; }
 .item { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.item .top { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; }
-.item .nm { font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
 .pic { width: 56px; height: 36px; fill: none; stroke: var(--sub); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .item .tx { margin: 2px 0 0; font-size: .9375rem; line-height: 1.7; }
 .item .src { margin: 0; }
-.have { position: relative; }
-.have input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.have > span { display: block; min-width: 5.5em; text-align: center; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper); line-height: 1.5; font-size: .9375rem; }
-.have > span::before { content: "□ " / ""; }
-.have input:checked + span::before { content: "✓ " / ""; }
-.have input:checked + span { background: var(--moe); border-color: var(--moe); color: #fff; font-weight: 700; }
-.have input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
-.step { display: flex; align-items: center; gap: 4px; }
-.step button { width: 44px; height: 44px; padding: 0; margin: 0; font-size: 1.25rem; line-height: 1; }
-.step output { min-width: 3.2em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .need { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; font-size: .9375rem; }
 select { font: 400 1rem/1.5 var(--go); color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 4px; padding: 7px 8px; min-height: 44px; }
-.strips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0 3px; }
-/* 腰紐のように、端が斜めの細い布。塗り=ある、点線=足りない */
-.strips i { width: 44px; height: 12px; border: 1.5px dashed var(--beni); background: var(--paper); transform: skewX(-24deg); }
-.strips i.on { border: 1.5px solid var(--moe); background: var(--moe); }
 
 button { font: 700 .9375rem/1.5 var(--go); padding: 9px 18px; color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
 button:hover { background: var(--bg); }
@@ -97,7 +81,7 @@ button { min-height: 44px; }
   .result .btns { position: sticky; bottom: 0; background: var(--paper); padding: 10px 0 14px; }
   .bar { display: none; }
 }
-@media (max-width: 899px) { html { scroll-padding-bottom: 84px; } }
+@media (max-width: 899px) { html { scroll-padding-bottom: 5.5rem; } }
 .below { padding-top: 12px; } .below section { margin: 40px 0; }
 .cards { list-style: none; display: grid; gap: 18px 36px; margin-top: 12px; }
 .cards a { font-weight: 700; } .cards p { margin: 2px 0 0; font-size: .9375rem; line-height: 1.75; }
@@ -195,11 +179,6 @@ table, .goods dl, .stat li, .toc, .art .stat li, .art .search li { font-size: 1r
 .sum dl > div { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 10px 0; border-top: 1px solid var(--line); }
 .sum dt { font-weight: 700; line-height: 1.5; flex: 0 0 6.2em; } .sum dd { flex: 1 1 9em; }
 .sum dd > span { display: block; line-height: 1.5; } .sum b { color: var(--beni); }
-.hmo { display: flex !important; gap: 5px; margin: 6px 0 6px 4px; }
-.hmo i { flex: 0 1 38px; height: 13px; transform: skewX(-24deg); border: 2px dashed var(--beni); background: var(--paper); }
-.hmo i.on { border: 2px solid var(--moe); background: var(--moe); }
-.hmo.wide i { height: 20px; transform: none; flex-basis: 60px; }
-.hmo.twl i { transform: none; height: 24px; flex-basis: 30px; border: 2px solid var(--edge); }
 /* 図2: はい/いいえ */
 .art .flow ol { list-style: none; padding: 0; margin: 0; }
 .art .flow li { margin: 0; padding: 0 0 22px; position: relative; }
@@ -237,14 +216,6 @@ td.key { font-weight: 700; color: var(--beni); }
 .item .tx, .cards p, .result ul, .result .rent, .need { font-size: 1rem; }
 .comp { font-size: .9375rem; }
 .pic { width: 70px; height: 45px; } .pic .hi { fill: var(--beni); stroke: var(--beni); stroke-width: 1; }
-/* トップの数。390pxで3つ横に並ぶ */
-.kazu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.9em), 1fr)); gap: 8px; margin: 18px 0 0; max-width: 646px; }
-.kazu > div { background: var(--paper); border-top: 4px solid var(--beni); padding: 10px 12px 12px; }
-.kazu dt { font-weight: 700; line-height: 1.5; } .kazu dd { margin: 0; line-height: 1.3; }
-.kazu b { font-size: 2.25rem; margin-right: 2px; color: var(--beni); font-variant-numeric: tabular-nums; }
-.kazu .hmo { gap: 3px; margin: 4px 0 0 3px; height: 20px; align-items: center; } .kazu .hmo i { border: 1.5px solid var(--beni); background: var(--beni-l); flex: 0 1 26px; height: 9px; }
-.kazu .hmo.wide i { height: 15px; flex-basis: 44px; } .kazu .hmo.twl i { height: 18px; flex-basis: 20px; border-color: var(--edge); background: var(--paper); }
-@media (max-width: 359px) { .kazu { grid-template-columns: 1fr; } .kazu > div { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 6px 12px; } .kazu .hmo { display: none !important; } }
 /* 番号つきの図 */
 .num svg { display: block; width: 100%; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .num .one { max-width: 480px; } .num .two { display: grid; gap: 12px; }
@@ -254,8 +225,129 @@ td.key { font-weight: 700; color: var(--beni); }
 .num .no circle { fill: var(--ink); stroke: #fff; } .num .no text { fill: #fff; stroke: none; font: 700 20px/1 var(--go); text-anchor: middle; }
 .art .num ol { margin: 14px 0 0; } .num li::marker { font-weight: 700; }
 .nums th, .nums td { min-width: 3.4em; padding: 9px 8px; }
-@media (min-width: 360px) and (max-width: 480px) { .kazu > div { padding: 10px 5px 12px 7px; } .kazu dt { font-size: .9375rem; white-space: nowrap; letter-spacing: -.02em; } }
 select { max-width: 100%; } .hint, .comp small { font-size: .875rem; }
-.strips.s-datejime i { width: 60px; height: 18px; transform: none; } .strips.s-towel i { width: 26px; height: 22px; transform: none; }
 .first a, .art h2 span, .art h3 span { display: inline-block; }
-@media print { .fig, .stat, .scene { break-inside: avoid; } h2, h3, figcaption { break-after: avoid; } .hmo i, .strips i, .rb, .buy, .cta { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+@media print { .fig, .stat, .scene { break-inside: avoid; } h2, h3, figcaption { break-after: avoid; } .slots svg, .shape svg, .tile label, .rb, .buy, .cta { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* ===== 納戸色の布(2026-12-30、上の決まりを上書きする) ===== */
+:root { --nando: #1d4c5a; --nando-d: #143a46; --nando-l: #a9cdd6; --bg: #f6f6f4; --ink: #14272d; --sub: #4a5d63; --line: #d8dbd8; --edge: #6f858c;
+  --beni: #b01e3c; --beni-l: #fbeaed; --himo: #f7b2c1; --date: #f3c34f; --head: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+h1, h2 { font-weight: 900; letter-spacing: .01em; }
+a { color: var(--nando); }
+.site-header { background: var(--nando-d); }
+.site-name { font-weight: 900; }
+.buy, .cta { background: var(--nando); } .buy:hover, .cta:hover { background: var(--nando-d); }
+thead th, .scroll thead th:first-child, .comp thead th:first-child { background: #dfeaed; }
+.answer { border-top: 0; background: var(--nando); color: #fff; } .answer a { color: #fff; } .answer :focus-visible { outline-color: #fff; }
+.stat .hi .rb { background: var(--nando); }
+.flow .q { background: #dfeaed; border-left-color: var(--nando); }
+.art .first { border-color: var(--nando); } .art .first strong { color: var(--ink); }
+.num .band { fill: var(--himo); stroke: var(--ink); } .num .dim, .num .tick { stroke: var(--nando); }
+.art h2 { border-top: 3px solid var(--ink); padding-top: 12px; }
+@media (max-width: 759px) { .site-header nav a[aria-current] { color: var(--nando); } }
+
+.cloth { background: var(--nando); color: #fff; padding-bottom: 32px; }
+.cloth .hero { padding: 18px 20px 0; }
+.cloth .hero h1 { font-size: clamp(1.625rem, 1.2rem + 2vw, 2.5rem); }
+.cloth .lead { margin-top: 8px; line-height: 1.65; }
+.cloth .first { background: none; border: 0; border-left: 4px solid #fff; border-radius: 0; padding: 0 0 0 12px; margin: 12px 0 0; }
+.cloth .first strong, .cloth a { color: #fff; }
+.cloth .note, .cloth .src { color: #dcebef; }
+.cloth :focus-visible { outline-color: #fff; }
+.cloth .list h2 { margin-top: 6px; }
+.cloth .grp h3 { border-bottom: 2px solid var(--nando-l); }
+.cloth .tool { padding-top: 10px; }
+.cloth .item { border: 0; }
+
+.rows { margin-top: 0; } .list .grp:first-of-type { margin-top: 0; }
+.item.row { padding: 6px 0 8px; border-top: 1px solid rgba(255,255,255,.28); }
+.rowh { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; } .rowh output, .rowh i { justify-self: end; }
+.rowh .nt { font-weight: 700; font-size: 1.125rem; }
+.rowh .nt b { font: 900 1.875rem/1.2 var(--head); margin-left: 8px; font-variant-numeric: tabular-nums; }
+.rowh output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.slots button { flex: 0 1 56px; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; border-radius: 6px; }
+.slots.s-datejime button { flex-basis: 140px; min-width: 96px; }
+.slots svg { display: block; width: 100%; height: 58px; fill: none; stroke: var(--nando-l); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.slots svg .o { stroke-dasharray: 5 4; }
+.slots svg .f { display: none; }
+.slots [aria-pressed=true] svg { stroke: var(--ink); stroke-width: 1.6; }
+.slots [aria-pressed=true] .o { stroke-dasharray: none; fill: var(--c); }
+.slots [aria-pressed=true] .f { display: inline; }
+.s-koshihimo { --c: var(--himo); } .s-datejime { --c: var(--date); } .s-towel { --c: #fff; }
+.slots button:hover .o { stroke: #fff; } .slots [aria-pressed=true]:hover .o { stroke: var(--ink); }
+.rowh { cursor: pointer; min-height: 44px; list-style: none; } .rowh::-webkit-details-marker { display: none; }
+.rowh small { font-size: .875rem; color: #dcebef; } .rowh i { font-style: normal; font-size: .9375rem; text-decoration: underline; text-underline-offset: .25em; }
+.rowh { padding-bottom: 6px; } .item details[open] { padding-bottom: 8px; }
+.tile .nt { word-break: keep-all; overflow-wrap: anywhere; }
+.how { margin: 0 0 12px; line-height: 1.65; }
+.item .need { margin: 6px 0 10px; }
+
+.cloth .conds { margin: 22px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.28); grid-template-columns: 1fr; }
+.cloth .chip span { background: none; color: #fff; border: 1.5px solid var(--nando-l); }
+.cloth .chip input:checked + span { background: #fff; color: var(--ink); border-color: #fff; font-weight: 700; }
+.cloth .chip input:focus-visible + span { outline-color: #fff; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 6em), 1fr)); gap: 8px; margin-top: 12px; }
+.item.tile { padding: 0; display: grid; }
+.tile label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 104px; padding: 12px 4px 8px; border: 2px dashed var(--nando-l); border-radius: 6px; text-align: center; line-height: 1.35; font-weight: 700; cursor: pointer; }
+.tile input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.tile .pic { width: 74px; height: 48px; stroke: #fff; }
+.tile .pic .hi { fill: none; stroke: #fff; stroke-width: 1.5; }
+.tile small { font-weight: 400; font-size: .875rem; color: #dcebef; }
+.tile label:hover { border-color: #fff; }
+.tile label:has(input:checked) { background: #fff; color: var(--ink); border: 2px solid #fff; }
+.tile label:has(input:checked)::before { content: "✓" / ""; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--moe); color: #fff; font-size: .875rem; line-height: 22px; }
+.tile label:has(input:checked) .pic { stroke: var(--ink); } .tile label:has(input:checked) small { color: var(--sub); }
+.tile label:has(input:checked) .pic .hi { fill: var(--himo); stroke: var(--ink); }
+.tile label:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.tile .more { display: none; }
+/* なくてもよい物は点線にしない(点線=足りない物) */
+.tile[data-maybe] label { border: 1px solid var(--nando-l); }
+@supports not selector(:has(a)) { .tile input { opacity: 1; inset: 6px 6px auto auto; width: 22px; height: 22px; } }
+.about { margin-top: 8px; } .about summary { padding: 8px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.about dl { margin: 0; } .about dt { font-weight: 700; } .about dd { margin: 0 0 10px; line-height: 1.7; }
+.cloth .rent { background: #fff; color: var(--ink); border-radius: 4px; padding: 10px 14px; margin: 12px 0 0; line-height: 1.7; }
+
+.cloth .result { color: var(--ink); border: 0; box-shadow: none; }
+.cloth .result a { color: var(--nando); } .cloth .result .note, .cloth .result .src { color: var(--sub); }
+.cloth .result :focus-visible { outline-color: var(--ink); }
+.result li { display: block; padding: 0; border-bottom: 1px solid var(--line); }
+.result summary { display: grid; grid-template-columns: 1fr auto auto; gap: 0 12px; align-items: center; padding: 9px 0; min-height: 44px; cursor: pointer; list-style: none; line-height: 1.5; }
+.result summary::-webkit-details-marker { display: none; }
+.result summary::after { content: "説明"; font-size: .875rem; color: var(--nando); text-decoration: underline; text-underline-offset: .25em; }
+.result details[open] summary::after { content: "閉じる"; }
+.result summary span { font-weight: 700; } .result .in { padding: 0 0 12px; } .result .in p { margin: 0; line-height: 1.7; }
+.bar { background: #fff; color: var(--ink); border-top: 3px solid var(--nando-d); box-shadow: 0 -4px 14px rgba(0,0,0,.18); }
+.bar:focus-visible { outline-color: var(--ink); }
+.below h2 { border-top: 3px solid var(--ink); padding-top: 12px; }
+@media (min-width: 900px) {
+  .cloth .tool { grid-template-columns: 1fr 380px; padding-top: 22px; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(7.4em, 1fr)); }
+  .slots button { flex-basis: 76px; } .slots.s-datejime button { flex-basis: 172px; } .slots svg { height: 68px; }
+}
+.result { scroll-padding-bottom: 80px; } .keep { margin: 10px 0 14px; }
+@media (max-width: 479px) {
+  .art .scroll:not(.tall):not(.cardy) :is(th, td) { padding: 9px 8px; }
+  [aria-labelledby="t-bra"] :is(th, td):nth-child(2) { min-width: 5em; width: 5em; }
+}
+@media (min-width: 900px) {
+  .art.wide > :not(.tall) { max-width: 680px; margin-left: auto; margin-right: auto; }
+  .art.wide > .cap:has(+ .tall) { max-width: none; }
+}
+
+/* 小物セットの図: 塗り=セットにある、赤い点線=買い足す、白=家の物 */
+.shape { display: flex !important; gap: 4px; margin: 4px 0; }
+.shape svg { flex: 0 1 36px; min-width: 0; height: 35px; fill: none; stroke: var(--beni); stroke-width: 2.5; stroke-linejoin: round; } .shape.s-datejime svg { flex-basis: 84px; } .shape.s-towel svg { stroke: var(--ink); }
+.shape .o { stroke-dasharray: 5 4; } .shape .f { display: none; }
+.shape svg.on { stroke: var(--ink); } .shape .on .o { stroke-dasharray: none; fill: var(--c); } .shape .on .f { display: inline; }
+.sum dt, .sum dd { flex: 1 0 100%; }
+.shape.s-towel .o { stroke-dasharray: none; fill: #fff; } .shape.s-towel .f { display: inline; }
+@media print {
+  .cloth, .answer { background: #fff; color: var(--ink); } .answer { border: 1px solid var(--ink); }
+  .cloth .slots, .cloth .tiles, .cloth .grp, .cloth .how, .keep { display: none; }
+  .cloth .first strong, .cloth a, .answer a, .cloth .chip span { color: var(--ink); } .cloth .note { color: var(--sub); }
+  .cloth .first, .cloth .chip span { border-color: var(--ink); } .cloth .chip input:checked + span { outline: 2px solid var(--ink); }
+  .site-header { background: none; }
+}
+@media (max-width: 359px) { .slots { gap: 4px; } .slots button { flex-basis: 50px; } .slots.s-datejime button { flex-basis: 130px; } }
