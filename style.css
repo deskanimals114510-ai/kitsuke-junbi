@@ -351,3 +351,6 @@ thead th, .scroll thead th:first-child, .comp thead th:first-child { background:
   .site-header { background: none; }
 }
 @media (max-width: 359px) { .slots { gap: 4px; } .slots button { flex-basis: 50px; } .slots.s-datejime button { flex-basis: 130px; } }
+/* 目次・ページへのリンクは、押す所を44px以上にする(文の中のリンクは除く) */
+.toc a, .next li a, .cards a { display: inline-block; padding: 8px 0; } .art .toc li + li, .art .next li + li { margin-top: 0; } .cards p { margin-top: 0; }
+@media (min-width: 760px) { .site-name { padding: 6px 0; } }

@@ -165,6 +165,8 @@
       where.textContent = 'コピーできませんでした。画面を写真で残してください。';
     }
   }
+  // 「(半衿と長襦袢)」のようなページへのリンクは、貼った先では意味がないので除く
+  const plain = (li) => Array.from(li.querySelectorAll('a')).reduce((t, a) => t.replace(`(${a.textContent})`, ''), li.textContent);
   $('copy').addEventListener('click', () => {
     const list = (sel) => Array.from(document.querySelectorAll(sel)).filter((li) => !li.hidden).map((li) => '・' + li.dataset.line);
     const picked = Array.from(form.querySelectorAll('input:checked'), (i) => i.nextElementSibling.textContent);
@@ -172,7 +174,7 @@
     out.push(...($('done').hidden ? list('#short li') : ['基本の物は足りています']));
     if (!$('inset').hidden) out.push('', '借りるセットに入っているか確かめる物', ...list('#inset li'));
     if (!$('maybe').hidden) out.push('', '店のリストに書いてあれば用意', ...list('#maybe li'));
-    out.push('', '前の日までにする事', ...Array.from(document.querySelectorAll('.todo li')).filter((li) => !li.hidden).map((li) => '・' + li.textContent));
+    out.push('', '前の日までにする事', ...Array.from(document.querySelectorAll('.todo li')).filter((li) => !li.hidden).map((li) => '・' + plain(li)));
     copy(out, $('copied'));
   });
   $('copyask').addEventListener('click', () => copy(['着付けの店に聞く事', ...Array.from(document.querySelectorAll('.asks li'), (li, i) => `${i + 1}. ${li.textContent}`)], $('copied2')));
